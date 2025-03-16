@@ -3,6 +3,7 @@ class GameInitializer:
     def __init__(self):
         self.behavior = None
         self.logo = None
+        self.restart = None
         self.board = { i : f" {i} " for i in range(1, 10)}
         self.initialize_game()
     def initialize_game(self):
@@ -27,3 +28,8 @@ class GameInitializer:
         print("           |           |         ")
         print(f"     {self.board[7]}   |     {self.board[8]}   |     {self.board[9]}   ")
         print("           |           |          ")
+
+    def restart_game(self):
+        want_to_restart = input('Would You Like to Restart the Game? 😊\n'
+                                'Please Type Y for Yes and Any Other Key for No: ').upper()
+        self.restart = want_to_restart
