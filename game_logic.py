@@ -22,24 +22,36 @@ class GameLogic:
         self.cells_player_1 = set()
         self.cells_player_2 = set()
 
-    def place_marker(self):
+    def place_marker_player_one(self):
         player_one_cell = input('Player 1: Choose a Cell to Place Your Marker'
                                 ' (You are $): ')
-        self.dictionary[int(player_one_cell)] = ' $ '
-        self.free_cells.remove(int(player_one_cell))
-        self.cells_player_1.add(int(player_one_cell))
-        self.reshape_board()
+        if int(player_one_cell) in self.free_cells:
+            self.dictionary[int(player_one_cell)] = ' $ '
+            self.free_cells.remove(int(player_one_cell))
+            self.cells_player_1.add(int(player_one_cell))
+            self.reshape_board()
+            self.conclude_result()
 
-        self.conclude_result()
+        else:
+            print('Number Unavailable! 😟 Please Try Again!')
+            self.place_marker_player_one()
 
         if self.continue_game:
-                player_two_cell = input('Player 2: Choose a Cell to Place Your Marker'
-                                        ' (You are #): ')
-                self.cells_player_2.add(int(player_two_cell))
-                self.dictionary[int(player_two_cell)] = ' # '
-                self.free_cells.remove(int(player_two_cell))
-                self.reshape_board()
-                self.conclude_result()
+            self.place_marker_player_two()
+
+    def place_marker_player_two(self):
+        player_two_cell = input('Player 2: Choose a Cell to Place Your Marker'
+                                ' (You are #): ')
+        if int(player_two_cell) in self.free_cells:
+            self.cells_player_2.add(int(player_two_cell))
+            self.dictionary[int(player_two_cell)] = ' # '
+            self.free_cells.remove(int(player_two_cell))
+            self.reshape_board()
+            self.conclude_result()
+
+        else:
+            print('Number Unavailable! 😟 Please Try Again!')
+            self.place_marker_player_two()
 
     def reshape_board(self):
         print("           |           |         ")
@@ -64,10 +76,3 @@ class GameLogic:
         if self.cells_player_2 in winning_combinations:
             print('Player 2 Wins! 🥳')
             self.continue_game = False
-
-    def check_if_num_available(self, number):
-        num = number
-        if num in self.free_cells:
-            pass
-        else:
-            self.check_if_num_available(num)
