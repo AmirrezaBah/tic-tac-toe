@@ -20,14 +20,7 @@ class GameInitializer:
                               " Any Other Key to Terminate the Program: ").upper()
 
 
-        if self.behavior == 'Y':
-            self.create_board()
-
-        else:
-            print('Maybe Some Other Time Then. 😢\nHave a Nice Day! 😊')
-
-
-    def create_board(self):
+    def create_initial_board(self):
         print('Initializing New Board \n')
         print("           |           |         ")
         print(f"     {self.board[1]}   |     {self.board[2]}   |     {self.board[3]}   ")
