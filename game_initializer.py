@@ -1,3 +1,4 @@
+from art import logo
 class GameInitializer:
     def __init__(self, status):
         self.behavior = None
@@ -5,8 +6,6 @@ class GameInitializer:
         self.board = { i : f" {i} " for i in range(1, 10)}
         self.initialize_game(stats = status)
     def initialize_game(self, stats):
-        with open('asci_art') as file_opened:
-            logo = file_opened.read()
 
         self.logo = logo
 
