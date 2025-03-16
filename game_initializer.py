@@ -1,20 +1,16 @@
 from art import logo
 class GameInitializer:
-    def __init__(self, status):
+    def __init__(self):
         self.behavior = None
         self.logo = None
         self.board = { i : f" {i} " for i in range(1, 10)}
-        self.initialize_game(stats = status)
-    def initialize_game(self, stats):
+        self.initialize_game()
+    def initialize_game(self):
 
         self.logo = logo
 
         print(f"Greetings User!"
-      f" Welcome to the Text-Based Tic-Tac-Toe Game!😉\n{logo}"
-              f"Stats:\n"
-              f"Total Number of Games Played: {stats.num_of_games}"
-              f"Total Number of Wins: {stats.num_of_wins}\n"
-              f"Win Rate: {stats.win_rate}\n")
+      f" Welcome to the Text-Based Tic-Tac-Toe Game!😉\n{logo}")
 
         self.behavior = input("Press Y to initialize a New Game or"
                               " Any Other Key to Terminate the Program: ").upper()
