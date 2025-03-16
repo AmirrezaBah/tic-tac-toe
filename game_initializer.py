@@ -27,7 +27,3 @@ class GameInitializer:
         print("           |           |         ")
         print(f"     {self.board[7]}   |     {self.board[8]}   |     {self.board[9]}   ")
         print("           |           |          ")
-
-
-
-

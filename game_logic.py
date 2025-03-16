@@ -21,31 +21,24 @@ class GameLogic:
         self.continue_game = True
         self.dictionary = dictionary
         self.free_cells = [i for i in range(1, 10)]
-        self.player_one_cells = set()
-        self.player_two_cells = set()
+        self.cells_player_1 = set()
+        self.cells_player_2 = set()
     def place_marker(self):
-        if self.free_cells:
-            player_one_cell = input('Player 1: Choose a Cell to Place Your Marker'
-                                  '(You are X): ')
-            self.dictionary[int(player_one_cell)] = ' X '
-            self.free_cells.remove(int(player_one_cell))
-            self.player_one_cells.add(int(player_one_cell))
-            self.reshape_board()
-            self.conclude_result()
-            try:
-
+        player_one_cell = input('Player 1: Choose a Cell to Place Your Marker'
+                                ' (You are $): ')
+        self.dictionary[int(player_one_cell)] = ' $ '
+        self.free_cells.remove(int(player_one_cell))
+        self.cells_player_1.add(int(player_one_cell))
+        self.reshape_board()
+        self.conclude_result()
+        if self.continue_game:
                 player_two_cell = input('Player 2: Choose a Cell to Place Your Marker'
-                                  '(You are O): ')
-                self.player_two_cells.add(int(player_two_cell))
-                self.dictionary[int(player_two_cell)] = ' O '
+                                        ' (You are #): ')
+                self.cells_player_2.add(int(player_two_cell))
+                self.dictionary[int(player_two_cell)] = ' # '
                 self.free_cells.remove(int(player_two_cell))
                 self.reshape_board()
-            except IndexError:
-                self.continue_game = False
                 self.conclude_result()
-        else:
-            self.continue_game = False
-            self.conclude_result()
     def reshape_board(self):
         print("           |           |         ")
         print(f"     {self.dictionary[1]}   |     {self.dictionary[2]}   |     {self.dictionary[3]}   ")
@@ -57,14 +50,12 @@ class GameLogic:
         print(f"     {self.dictionary[7]}   |     {self.dictionary[8]}   |     {self.dictionary[9]}   ")
         print("           |           |          ")
     def conclude_result(self):
-        if any(combo.issubset(self.player_one_cells) for combo in winning_combinations):
-            print('Player 1 Win!')
+        if self.cells_player_1 in winning_combinations:
+            print('Player 1 Wins! 🥳')
             self.continue_game = False
-        elif any(combo.issubset(self.player_two_cells) for combo in winning_combinations):
-            print('Player 2 Wins!')
+        elif not self.free_cells:
+            print("It's a Draw! 🏳️")
             self.continue_game = False
-        else:
-            print("It's a Draw!")
-        if not self.continue_game:
-            print(f'Player 2 Cells: {self.player_two_cells}')
-            print(f'Player 1 Cells: {self.player_one_cells}')
+        if self.cells_player_2 in winning_combinations:
+            print('Player 2 Wins! 🥳')
+            self.continue_game = False
