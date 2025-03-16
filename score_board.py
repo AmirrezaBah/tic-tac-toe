@@ -11,7 +11,7 @@ class ScoreBoard:
             read_lines = file_opened.readlines()
         self.num_of_games = read_lines[0]
         self.num_of_wins = read_lines[1]
-        self.win_rate = round(int(self.num_of_wins) / int(self.num_of_games), 2)
+        self.win_rate = round(int(self.num_of_wins) / int(self.num_of_games) * 100, 2)
 
         return self.num_of_games, self.num_of_wins, self.win_rate
 
