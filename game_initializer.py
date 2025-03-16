@@ -2,7 +2,7 @@ class GameInitializer:
     def __init__(self, status):
         self.behavior = None
         self.logo = None
-        self.board = [" " for _ in range(9)]
+        self.board = { i : f" {i} " for i in range(1, 10)}
         self.initialize_game(stats = status)
     def initialize_game(self, stats):
         with open('asci_art') as file_opened:
@@ -30,16 +30,16 @@ class GameInitializer:
 
     def create_board(self):
         print('Initializing New Board \n')
-        print("\n")
-        print(f"     {self.board[0]}     |     {self.board[1]}     |     {self.board[2]}     ")
-        print("           |           |          ")
+        print("           |           |         ")
+        print(f"     {self.board[1]}   |     {self.board[2]}   |     {self.board[3]}   ")
         print("___________|___________|___________")
-        print(f"     {self.board[3]}     |     {self.board[4]}     |     {self.board[5]}     ")
-        print("           |           |          ")
+        print("           |           |         ")
+        print(f"     {self.board[4]}   |     {self.board[5]}   |     {self.board[6]}   ")
         print("___________|___________|___________")
-        print(f"     {self.board[6]}     |     {self.board[7]}     |     {self.board[8]}     ")
+        print("           |           |         ")
+        print(f"     {self.board[7]}   |     {self.board[8]}   |     {self.board[9]}   ")
         print("           |           |          ")
-        print("           |           |          ")
+
 
 
 
