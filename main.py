@@ -10,7 +10,7 @@ if game.behavior == 'Y':
     game.create_initial_board()
     while game_logic.continue_game:
         game_logic.place_marker()
-
 else:
-    print('Maybe Some Other Time Then. 😢\n'
-          'Have a Nice Day! 😉')
+        print('Maybe Some Other Time Then. 😢\n'
+              'Have a Nice Day! 😉')
+
