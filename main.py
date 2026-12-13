@@ -1,24 +1,41 @@
+"""Entry point for the local two-player console game."""
+
 from game_initializer import GameInitializer
 from game_logic import GameLogic
 
+
 def tic_tac_toe():
-    game = GameInitializer()
-    game_logic = GameLogic(dictionary=game.board)
-    if game.behavior == 'Y':
-        game.create_initial_board()
-        while game_logic.continue_game:
-            game_logic.place_marker_player_one()
+    menu = GameInitializer()
+    try:
+        if not menu.initialize_game():
+            return
+        while True:
+            game = GameLogic()
+            menu.display_board(game.board)
+            while game.result is None:
+                player = 1 if game.current_player == 'X' else 2
+                choice = input(f'Player {player} ({game.current_player}), choose a cell (1-9) or Q to quit: ').strip()
+                if choice.lower() == 'q':
+                    return
+                try:
+                    cell = int(choice)
+                    game.place_marker(cell)
+                except ValueError:
+                    print('Invalid move. Choose an available cell from 1 to 9.')
+                    continue
+                menu.display_board(game.board)
+            if game.result == 'draw':
+                print('Draw!')
+            else:
+                winner = 1 if game.result == 'X' else 2
+                print(f'Player {winner} ({game.result}) wins!')
+            if not menu.restart_game():
+                return
+    except (EOFError, KeyboardInterrupt):
+        print('\nGame ended.')
+    finally:
+        print('Thanks for playing!')
 
-        game.restart_game()
-        if game.restart == 'Y':
-            print("\n" * 20)
-            tic_tac_toe()
 
-        else:
-            print('Maybe Another Another Time Then! 😉')
-
-    else:
-        print('Maybe Some Other Time Then. 😢\n'
-              'Have a Nice Day! 😉')
-
-tic_tac_toe()
+if __name__ == '__main__':
+    tic_tac_toe()
